@@ -1,9 +1,9 @@
 ~ fix next (current working tree)
 
 
-reload.sh:13: -fanalyzer on the hot reload build makes every reload slow; keep it in build.sh:7 only
-source/render/render_2d.cpp:3: NDC() subtracts half the size from the converted position (result is centered on 0, not in pixels), and render_2d.cpp isn't included anywhere (render_include.h:18 only pulls in the header)
-source/loo/loo.h:14: no GameState version: adding a field and hot reloading reads the old layout as the new one -> store a GAME_STATE_VERSION in GameMemory, clear permanent and set memory->state = 0 when it changes
+x reload.sh:13: -fanalyzer on the hot reload build makes every reload slow; keep it in build.sh:7 only
+x source/render/render_2d.cpp:3: NDC() subtracts half the size from the converted position (result is centered on 0, not in pixels), and render_2d.cpp isn't included anywhere (render_include.h:18 only pulls in the header)
+x source/loo/loo.h:14: no GameState version: adding a field and hot reloading reads the old layout as the new one -> store a GAME_STATE_VERSION in GameMemory, clear permanent and set memory->state = 0 when it changes
 -- window is fixed at the framebuffer size (1920x1080): hangs off smaller screens, tiling compositors crop/pad it -> wp_viewporter to scale, or size from configure (moot once vulkan presents)
 .gitignore:1: .session.4coder is tracked and changes every session -> ignore it, git rm --cached
 -- commit the 31 modified base/ files + untracked base/base_raddbg.h (last commit is "checkpointt")

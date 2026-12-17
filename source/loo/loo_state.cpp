@@ -3,7 +3,6 @@
 #include "loo_platform.h"
 #include "loo.h"
 
-
 extern "C" GAME_UPDATE_AND_RENDER(game_update_and_render) {
 	if (!memory->state) {
 		GameState *game = PushStructZero(memory->permanent, GameState);
@@ -24,4 +23,5 @@ extern "C" GAME_UPDATE_AND_RENDER(game_update_and_render) {
 	
 	s32 x = (s32)player->pos.x;
 	s32 y = (s32)player->pos.y;
+	
 }

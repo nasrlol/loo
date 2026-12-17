@@ -115,12 +115,7 @@ ENTRYPOINT()
 	PlatformInput platform_input = {};
 	while (PlatformWindowPump(window, &platform_input))
 	{
-		if (platform_input.keys[KEY_ESC].ended_down ||
-			platform_input.keys[KEY_Q].ended_down)
-		{
-			break;
-		}
-		
+		if (platform_input.keys[KEY_ESC].ended_down || platform_input.keys[KEY_Q].ended_down) break;
 		game_code_reload_if_changed(platform_arena, &code);
 		
 		GameInput input = game_input_from_platform(&platform_input, dt);
